@@ -10,7 +10,7 @@ const gridBase = "grid grid-cols-2 gap-3 px-2 mb-4 mt-3 max-w-sm mx-auto";
 
 //共通のCSS（カードの形やサイズ、カード内の位置）
 const cardBase =
-  "border border-[#D9CCF5] rounded-lg w-full h-26 flex flex-col items-center justify-center text-lg";
+  "border border-[#D9CCF5] rounded-lg w-full h-26 flex flex-col items-center justify-center text-lg text-[#6B5F85]";
 
 // 行動カードのデータ一覧(オブジェクトの配列にすることで、カードの追加・削除が配列の編集だけで済む)
 // 毎回レンダリングされても変わらないデータのため、コンポーネントの外に置く
@@ -81,11 +81,16 @@ export default function ActionChoice() {
             className={`${cardBase} ${getCardBg(item.label)}`}
           >
             {/* アイコンの表示 */}
-            <Icon icon={item.icon} width={60} height={60} />
+            <Icon
+              icon={item.icon}
+              width={60}
+              height={60}
+              className="text-[#6B5F85]"
+            />
 
             {/* ラベル（「勉強する」など）の表示 */}
             {/* 「ラベルの部分」と明確にしておくため、spanタグを記載 */}
-            <span>{item.label}</span>
+            <span className="text-[#6B5F85]">{item.label}</span>
           </button>
         ))}
       </div>
@@ -95,7 +100,12 @@ export default function ActionChoice() {
         onClick={() => handleCardClick("その他")}
         className={`${cardBase} mx-auto max-w-39 ${getCardBg("その他")}`}
       >
-        <Icon icon="lucide:ellipsis" width={60} height={60} />
+        <Icon
+          icon="lucide:ellipsis"
+          width={60}
+          height={60}
+          className="text-[#6B5F85]"
+        />
         その他
       </button>
 
@@ -113,14 +123,19 @@ export default function ActionChoice() {
           disabled={selectedAction === null}
           //disabled:opacity-50:押せないとき薄くなる(=透明度50%にする)
           //disabled:cursor-not-allowed:押せないとき、マウスが🚫のマークにする
-          className={`${cardBase} disabled:opacity-50 disabled:cursor-not-allowed ${
+          className={`${cardBase} disabled:opacity-70 disabled:cursor-not-allowed ${
             selectedDecision === true
               ? "bg-[#b1ff7e] " //一致(選択済み)の場合
               : //enabled:ボタンを押せるときだけ反応する
                 "bg-[#CBFFA9] enabled:hover:bg-[#b1ff7e]" //不一致（未選択）の場合
           }`}
         >
-          <Icon icon="lucide:check" width={60} height={60}></Icon>
+          <Icon
+            icon="lucide:check"
+            width={60}
+            height={60}
+            className="text-[#6B5F85]"
+          ></Icon>
           やる
         </button>
 
@@ -131,14 +146,19 @@ export default function ActionChoice() {
           disabled={selectedAction === null}
           //disabled:opacity-50:押せないとき薄くなる(=透明度50%にする)
           //disabled:cursor-not-allowed:押せないとき、マウスが🚫のマークにする
-          className={`${cardBase} disabled:opacity-50 disabled:cursor-not-allowed ${
+          className={`${cardBase} disabled:opacity-70 disabled:cursor-not-allowed ${
             selectedDecision === false
               ? "bg-[#fe7575]" //一致(選択済み)の場合
               : //enabled:ボタンを押せるときだけ反応する
                 "bg-[#FF9B9B] enabled:hover:bg-[#fe7575]" //不一致（未選択）の場合
           }`}
         >
-          <Icon icon="lucide:x" width={60} height={60}></Icon>
+          <Icon
+            icon="lucide:x"
+            width={60}
+            height={60}
+            className="text-[#6B5F85]"
+          ></Icon>
           やらない
         </button>
       </div>
