@@ -155,7 +155,7 @@ export default function Analysis() {
 
         {/*後悔する理由の表示*/}
         {/* leading-relaxed:行間やや広めにする */}
-        <p className="text-[16px] text-center px-5 leading-relaxed">
+        <p className="text-[16px] text-center px-1 leading-relaxed">
           {/* topReasonがある場合(記録が1件以上ある時)のみ、下記の2行を表示する */}
           {/* topReason && (...)：topReasonがundefined(記録0件)のときはfalsyと判定され、右側の(...)は描画されずスキップされる */}
           {/* <>...</>：複数行のJSXを、余計なdivタグを増やさずに1つにまとめるためのフラグメント */}
