@@ -1,7 +1,6 @@
 //分析画面
 
 import { Fragment, useEffect, useState } from "react";
-import { Link } from "react-router-dom";
 import type { SaveRecord } from "../types";
 import { Bar, BarChart, ResponsiveContainer, XAxis, YAxis } from "recharts";
 import { Icon } from "@iconify/react";
@@ -60,7 +59,7 @@ export default function Analysis() {
 
   //後悔率が最も高い理由名を取得(regretRatesはソート済みなので先頭(0)が後悔率最大)
   //regretRatesが記録が1件以上ある場合のみ、topReason以降を計算する。
-  //0件の場合、topReason・matched・displayAdviceは全てundefinedにする
+  //0件の場合、topReason・displayAdviceは全てundefinedにする
   //regretRates[0]でそのオブジェクト({ reason: "疲れている", rate: 80 }など)を取り出し、
   //.reasonをつなげることで、その中の理由名(文字列)だけを取り出している
   const topReason = regretRates.length > 0 ? regretRates[0].reason : undefined;
@@ -169,7 +168,7 @@ export default function Analysis() {
 
           <br />
 
-          {/* displayAdvice:理由に応じたアドバイス文を表示(matchedがあればそのadvice、無ければデフォルト文言) */}
+          {/* displayAdvice:理由に応じたアドバイス文を表示 */}
           {/* displayAdvice(理由に応じたアドバイス文)を、\nの位置で改行して表示する */}
           {/* .split("\n")：文字列を\nの位置で分割し、文字列の配列にする(例:"A\nB" → ["A", "B"]) */}
           {/* .map((line, index) => ...)：分割した各行(line)を1つずつ処理し、<br />付きで表示する */}
@@ -183,8 +182,6 @@ export default function Analysis() {
           ))}
         </p>
       </div>
-
-      <Link to="/" />
     </div>
   );
 }
