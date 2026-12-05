@@ -18,7 +18,7 @@ const adviceBoxBase =
   "w-full max-w-sm mx-auto min-h-40 mt-8 pb-2 rounded-lg border border-amber-300 bg-amber-100";
 
 export default function Analysis() {
-  //選択後の記録データを複数管理する
+  //振り返り済みの記録データを複数管理する
   //([]):getFinishedDecisionsがデータなしのとき[](配列)を返すようにする。
   const [analysisRecord, setAnalysisRecord] = useState<SaveRecord[]>([]);
 
@@ -163,7 +163,7 @@ export default function Analysis() {
             <>
               「{topReason}」からやらなかったときは、
               <br />
-              後悔しやすい傾向はがあります。
+              後悔しやすい傾向があります。
             </>
           )}
 
