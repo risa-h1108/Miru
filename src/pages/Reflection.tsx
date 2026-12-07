@@ -64,7 +64,7 @@ const saveButtonBase =
   "border bg-blue-400 text-white rounded-lg mt-4 w-full max-w-sm mx-auto h-12 flex items-center justify-center text-2xl disabled:opacity-50 disabled:cursor-not-allowed";
 
 export default function Reflection() {
-  //以下のlocation.state?.~は各データを前ページから取得する機能
+  //useLocation:ReasonsChoiceから渡されたdecisionIdを取得するために使用
   const location = useLocation();
 
   //supabaseから取得した[未振り返り記録]を管理するstate(初期値はnull、取得できるまで表示しない)
@@ -92,7 +92,7 @@ export default function Reflection() {
       // ログを出して、その場でfetchRecord関数を中断するガード処理
       if (unfinishedError) {
         console.error("未振り返りdecision取得エラー:", unfinishedError);
-        //[読み込み中]を表し、検索処理の成功/失敗に問わず処理が終わったことを示す
+        //[読み込み中]を表し、検索処理の成功/失敗に関わらず処理が終わったことを示す
         setIsLoading(false);
         return;
       }
@@ -100,7 +100,7 @@ export default function Reflection() {
       //正常：エラーはないが、unfinishedDataがnullだった場合(=振り返るべき記録がない。正常な状態)、
       // ログは出さずに、その場でfetchRecord関数を中断するガード処理
       if (!unfinishedData) {
-        //[読み込み中]を表し、検索処理の成功/失敗に問わず処理が終わったことを示す
+        //[読み込み中]を表し、検索処理の成功/失敗に関わらず処理が終わったことを示す
         setIsLoading(false);
         return;
       }
@@ -115,7 +115,7 @@ export default function Reflection() {
       // actionLabelDataがnullだった場合、その場でfetchRecord関数を中断するガード処理
       if (actionLabelError || !actionLabelData) {
         console.error("action_masters逆引きエラー:", actionLabelError);
-        //[読み込み中]を表し、検索処理の成功/失敗に問わず処理が終わったことを示す
+        //[読み込み中]を表し、検索処理の成功/失敗に関わらず処理が終わったことを示す
         setIsLoading(false);
         return;
       }
@@ -128,7 +128,7 @@ export default function Reflection() {
       // reasonLabelsDataがnullだった場合、その場でfetchRecord関数を中断するガード処理
       if (reasonLabelsError || !reasonLabelsData) {
         console.error("reason_masters逆引きエラー:", reasonLabelsError);
-        //[読み込み中]を表し、検索処理の成功/失敗に問わず処理が終わったことを示す
+        //[読み込み中]を表し、検索処理の成功/失敗に関わらず処理が終わったことを示す
         setIsLoading(false);
         return;
       }
@@ -181,7 +181,7 @@ export default function Reflection() {
           },
         ),
       });
-      //[読み込み中]を表し、検索処理の成功/失敗に問わず処理が終わったことを示す
+      //[読み込み中]を表し、検索処理の成功/失敗に関わらず処理が終わったことを示す
       setIsLoading(false);
     };
 
@@ -194,11 +194,10 @@ export default function Reflection() {
   const selectedAction = record?.selectedAction ?? "";
   const selectedDecision = record?.selectedDecision ?? null;
 
-  //:string[]：[location.state]の型をTSが推測できないため明示。
-  //　?? []（空配列）とすることで、値がない場合も型がstring[]のまま保たれる
+  //　?? []（空配列）：recordがnull(読み込み前や失敗時)のとき、空配列を使う。
   const selectedReasons: string[] = record?.selectedReasons ?? [];
 
-  //[全ての選択が確定した瞬間(in ReasonsChoice画面)の時間]をReasonsChoice画面から取得
+  //記録した日時(created_atを日本語の日時表示にしたもの)を取得
   const recordedAt = record?.recordedAt ?? "";
 
   //選択中の結果(3ボタン、[良かった,普通,後悔,null])を管理するstate
@@ -245,8 +244,8 @@ export default function Reflection() {
     navigate("/action");
   };
 
-  //isLoading[読み込み中]なら、divタブの中を表示。[読み込み中でない]なら、recordを表示。
-  //record(前ページから渡されたデータor未振り返り記録)があるなら、[?以降の(ここを表示)]、
+  //isLoading[読み込み中]なら、divタグの中を表示。[読み込み中でない]なら、recordを表示。
+  //record(DBから取得した未振り返り記録)があるなら、[?以降の(ここを表示)]、
   //recordがないなら、[:以降の(ここを表示)]
   return isLoading ? (
     <div className="min-h-screen flex items-center justify-center">
@@ -296,7 +295,7 @@ export default function Reflection() {
                 className={`${item.iconColor} mb-2`}
               />
 
-              {/*ラベル（「勉強する」など）の表示*/}
+              {/*ラベル（「やらなくて後悔」など）の表示*/}
               {/*「ラベルの部分」と明確にしておくため、spanタグを記載*/}
               <span>{item.label}</span>
             </button>

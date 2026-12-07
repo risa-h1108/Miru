@@ -55,7 +55,7 @@ export default function ReasonsChoice() {
   //左側(location.state)が null or undefinedだったら、右側の値(""、空文字)を代わりに使う
   const selectedAction = location.state?.selectedAction ?? "";
 
-  //左側(selectedDecision)が null or undefinedだったら、右側(nul)を代わりに使う
+  //左側(selectedDecision)が null or undefinedだったら、右側(null)を代わりに使う
   //selectedDecisionが[true/false/null]のどれかを取得する型のため、null(右側)を指定。
   const selectedDecision = location.state?.selectedDecision ?? null;
 

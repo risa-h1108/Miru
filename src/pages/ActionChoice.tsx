@@ -18,7 +18,7 @@ const actionList: Cards[] = [
   { id: "study", label: "勉強する", icon: "lucide:book" },
   { id: "workout", label: "運動する", icon: "lucide:dumbbell" },
   { id: "clean", label: "掃除する", icon: "lucide-lab:broom" },
-  { id: "bath", label: "風呂入る", icon: "lucide-lab:bath-bubble" },
+  { id: "bath", label: "風呂に入る", icon: "lucide-lab:bath-bubble" },
 ];
 
 export default function ActionChoice() {
@@ -39,7 +39,6 @@ export default function ActionChoice() {
   };
 
   //「やる・やらない」のどちらかをクリックした時の処理
-  //選択したActionカードと真偽（やる・やらない）をlogで出力
   const handleDecision = (decision: boolean) => {
     setSelectedDecision(decision); //ボタンの色を変えるためだけにstate更新
 
@@ -121,7 +120,7 @@ export default function ActionChoice() {
           onClick={() => handleDecision(true)}
           //行動が未選択時(=null)、ボタンを押せなくする
           disabled={selectedAction === null}
-          //disabled:opacity-50:押せないとき薄くなる(=透明度50%にする)
+          //disabled:opacity-70:押せないとき薄くなる(=透明度70%にする)
           //disabled:cursor-not-allowed:押せないとき、マウスが🚫のマークにする
           className={`${cardBase} disabled:opacity-70 disabled:cursor-not-allowed ${
             selectedDecision === true
@@ -144,7 +143,7 @@ export default function ActionChoice() {
           onClick={() => handleDecision(false)}
           //行動が未選択時(=null)、ボタンを押せなくする
           disabled={selectedAction === null}
-          //disabled:opacity-50:押せないとき薄くなる(=透明度50%にする)
+          //disabled:opacity-70:押せないとき薄くなる(=透明度70%にする)
           //disabled:cursor-not-allowed:押せないとき、マウスが🚫のマークにする
           className={`${cardBase} disabled:opacity-70 disabled:cursor-not-allowed ${
             selectedDecision === false
