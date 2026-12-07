@@ -139,7 +139,7 @@ export default function Analysis() {
             {/* 理由ごとのパーセンテージ％を各バーの右側に表示する */}
             {/* shrink-0：%が縮まないようにする、w-10:数字％の幅が数字によって異ならないように指定、
              　　text-right：数字を右揃えにする　*/}
-            <span className="w-10 pl-2 text-right shrink-0">{item.rate}%</span>
+            <span className="w-12 pl-2 text-right shrink-0">{item.rate}%</span>
           </div>
         ))}
       </div>
