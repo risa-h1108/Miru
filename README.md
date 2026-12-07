@@ -4,6 +4,12 @@
 
 **デモ(ゲストで登録なしで試せます)**： https://miru-jet.vercel.app/
 
+<p>
+  <img src="docs/images/action.png" width="240" alt="行動選択画面">
+  <img src="docs/images/reasons.png" width="240" alt="理由選択画面">
+  <img src="docs/images/analysis.png" width="240" alt="分析画面">
+</p>
+
 ## 作成理由
 
 **困りごと**：やるべきことがあるのにやる気が出ず、後回しにしてしまう。そのまま一日が終わると、後悔とタスクだけが残り、自己肯定感が下がっていく。すると、さらにやりたくない気持ちが大きくなる。
