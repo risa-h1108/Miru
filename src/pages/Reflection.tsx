@@ -268,7 +268,7 @@ export default function Reflection() {
         <div className="flex">
           <span className="shrink-0">理由：</span>
           {/*.join(区切り文字)：配列の中身(selectedReasons)を指定した区切り文字(、)で繋げて、1本の文字列に変更する */}
-          <span>{selectedReasons.join("、")}</span>
+          <span className="break-keep">{selectedReasons.join("、")}</span>
         </div>
         <p>日時：{recordedAt}</p>
       </div>
