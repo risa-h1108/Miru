@@ -114,8 +114,8 @@ export async function getUnfinishedDecision(decisionId?: number) {
 // ※[decisionsテーブルのaction_id]はidの数字しか持っていないため、
 //   画面に表示する日本語ラベルを下記で取得する必要がある。
 
-// getActionLabel：idからラベル文字列を検索する(表示時に使う)
-// getActionId(in Reflection.tsx)：ラベル文字列からidを検索する(保存時に使う)
+// getActionId(ReasonsChoice.tsxで使用)：[ラベル文字列⇒id]を検索する(保存時に使う)
+// getActionLabel(Reflection.tsxで使用)：[id⇒ラベル文字列]を検索する(表示時に使う)
 export async function getActionLabel(actionId: number) {
   const { data, error } = await supabase
     .from("action_masters")
