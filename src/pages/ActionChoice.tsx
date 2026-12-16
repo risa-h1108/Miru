@@ -42,9 +42,9 @@ export default function ActionChoice() {
   const handleDecision = (decision: boolean) => {
     setSelectedDecision(decision); //ボタンの色を変えるためだけにstate更新
 
-    //「やる」を選んだ場合は理由選択をスキップ(「やる」を選んだ行動の記録は無し)
+    //「やる」を選んだ場合は、理由の記録が不要なため、保存せずに分析画面へ移動
     if (decision === true) {
-      navigate("/analysis"); //一旦分析画面へ。後日、専用画面へ
+      navigate("/analysis");
 
       //「やらない」を選んだ場合は理由選択画面へ遷移
     } else {
