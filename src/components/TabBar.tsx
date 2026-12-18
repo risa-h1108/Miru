@@ -5,10 +5,10 @@ import type { TabCards } from "../types";
 import { useLocation, useNavigate } from "react-router-dom";
 
 //タブの枠内での位置調整CSS
-const TabGridBase = "grid grid-cols-3 gap-4 px-6 mb-4 mt-4 max-w-sm mx-auto";
+const tabGridBase = "grid grid-cols-3 gap-4 px-6 mb-4 mt-4 max-w-sm mx-auto";
 
 //タブの選択肢リスト
-const TabList: TabCards[] = [
+const tabList: TabCards[] = [
   {
     id: "action",
     label: "行動",
@@ -42,15 +42,15 @@ export default function TabBar() {
     //bottom-0：tabの下端を画面の下の端に合わせる(距離0)
     <div className="fixed inset-x-0 bottom-0 bg-[#FBF8FF]">
       {/*タブの中身を表示*/}
-      <div className={TabGridBase}>
+      <div className={tabGridBase}>
         {/*map処理で3つのタブ選択肢を生成*/}
-        {TabList.map((item) => (
+        {tabList.map((item) => (
           <button
             key={item.id}
             //タブが表示される瞬間（レンダリング時）にnavigateが実施されてページ遷移を起こさないために、
             //アロー関数[()=>]で包んで「まだ実行しない関数」の形にしておく
             onClick={() => navigate(item.url)}
-            //buttonタブ内をflexで縦方向（flex-col）に並べ、items-centerで横方向の中央も揃える
+            //buttonタグ内をflexで縦方向（flex-col）に並べ、items-centerで横方向の中央も揃える
             className="flex flex-col items-center"
           >
             {/*アイコンの表示：選択中のタブかどうかでgetColorClassで色を出し分ける*/}
