@@ -50,6 +50,9 @@ export default function TabBar() {
             //タブが表示される瞬間（レンダリング時）にnavigateが実施されてページ遷移を起こさないために、
             //アロー関数[()=>]で包んで「まだ実行しない関数」の形にしておく
             onClick={() => navigate(item.url)}
+            //aria-current：読み上げソフトに「今いるページ」を伝える目印
+            // 選択中のタブなら目印：「"page"(=現在のページ)」を付け、未選択なら「属性(目印)自体を付けない(undefined)」
+            aria-current={isActive(item.url) ? "page" : undefined}
             //buttonタグ内をflexで縦方向（flex-col）に並べ、items-centerで横方向の中央も揃える
             className="flex flex-col items-center"
           >
