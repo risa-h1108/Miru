@@ -31,7 +31,7 @@ const variantClasses: Record<Variant, string> = {
   guest: "bg-[#FFE8D6] text-[#3D3058] text-sm font-medium",
 };
 
-//{ variant, children, onClick }：使う側(Home.tsxなど)から受け取ったpropsを取り出す書き方
+//{ variant, children, onClick, to, type }：使う側(Home.tsxなど)から受け取ったpropsを取り出す書き方
 export default function Button({
   variant,
   children,
