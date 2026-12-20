@@ -6,7 +6,7 @@ import Header from "../components/Header";
 
 export default function AppLayout() {
   return (
-    //pbの空白の上にタブバーが重なる形になり、[次へ/保存]ボタンとタブバーが重ならない為に追加
+    //下に96px(pb-24)の余白を作り、画面下に固定したタブバーに、[次へ/保存]ボタンが隠れないようにする
     <div className="pb-24">
       <Header showBackLink={false} />
       <Outlet /> {/* ページの中身（ActionChoiceやReflectionなど） */}
