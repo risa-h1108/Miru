@@ -91,7 +91,7 @@ const adviceList: Advice[] = [
   {
     reason: "やり方が分からない",
     advice:
-      "わからない部分を1つだけ検索して、\n全部理解してから始めるのではなく、\n「わかったところまで」で、一旦手を動かしましょう！",
+      "分からない部分を1つだけ検索して、\n全部理解してから始めるのではなく、\n「分かったところまで」で、一旦手を動かしましょう！",
   },
   {
     reason: "その他",
@@ -114,7 +114,7 @@ export function getAdvice(reason: string | undefined) {
   //画面に表示するアドバイス文(matchedがあればそのadvice、無ければデフォルト文言)
 
   //matched(reason[引数reasonに一致したアドバイス])があればそれを使い、
-  //無ければ(adviceListに一致する理由が登録されていないイレギュラー時)フォールバック用の文言(?? "ここ")を使用
+  //無ければ(adviceListに一致する理由が登録されていないイレギュラー時)フォールバック用の文言(?? "データがまだ十分にありません。")を使用
   //matched?.advice：matchedがundefinedの場合はエラーにならず、undefinedを返す(?:オプショナルチェイニング)
   const displayAdvice = matched?.advice ?? "データがまだ十分にありません。";
 
