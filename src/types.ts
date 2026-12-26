@@ -13,7 +13,7 @@ export type ContactFormValues = {
 };
 
 //お問い合わせ種別の型定義
-// value：プログラムが使う名前(英語。メールの分類や、データの保存に使う)
+// value：プログラムが使う名前(英語。データの保存に使う)
 // label：画面に出す名前(日本語)
 export type Category = { value: string; label: string };
 
@@ -37,7 +37,7 @@ export type ResultButton = {
   iconColor: string; //アイコンの色
 };
 
-//1件分の選択後の記録データの型
+//振り返り済みの記録データ1件分の型
 export type SaveRecord = {
   selectedAction: string;
   selectedDecision: boolean | null;
