@@ -114,8 +114,8 @@ export async function getUnfinishedDecision(decisionId?: number) {
 // ※[decisionsテーブルのaction_id]はidの数字しか持っていないため、
 //   画面に表示する日本語ラベルを下記で取得する必要がある。
 
-// getActionLabel：idからラベル文字列を検索する(表示時に使う)
-// getActionId(in Reflection.tsx)：ラベル文字列からidを検索する(保存時に使う)
+// getActionId(ReasonsChoice.tsxで使用)：[ラベル文字列⇒id]を検索する(保存時に使う)
+// getActionLabel(Reflection.tsxで使用)：[id⇒ラベル文字列]を検索する(表示時に使う)
 export async function getActionLabel(actionId: number) {
   const { data, error } = await supabase
     .from("action_masters")
@@ -181,7 +181,7 @@ export async function updateDecision(
 }
 
 //振り返り済み(=result列がnullではない)記録一覧を取得する
-//下記関数をReasonsChoice.tsxの気づきBOX(calculateRegretRatesに渡す用)で使用
+//下記関数をReasonsChoice.tsxとAnalysis.tsxの気づきBOXで使用(calculateRegretRatesに渡す用)
 export async function getFinishedDecisions() {
   const { data, error } = await supabase
     .from("decisions")
@@ -223,7 +223,7 @@ export function toSaveRecords(
   //1行(row)ずつ、SaveRecord型の1件に変換する
   return data.map((row) => {
     //action_mastersが[配列/オブジェクト]どちらの形で来ても対応できるように記載
-    //Array.isArray：[r.action_mastersが本当に配列かどうか]を実行時に実際のデータの形でチェック
+    //Array.isArray：[row.action_mastersが本当に配列かどうか]を実行時に実際のデータの形でチェック
     const actionMaster = Array.isArray(row.action_masters)
       ? //もし配列だった場合、配列の先頭の要素[0]を取り出す
         row.action_masters[0]
