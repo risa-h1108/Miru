@@ -34,16 +34,16 @@ export default function App() {
             <Route element={<AppLayout />}>
               {/* 各ページ */}
               <Route path="/action" element={<ActionChoice />} />
-              <Route path="reasons" element={<ReasonsChoice />} />
-              <Route path="reflection" element={<Reflection />} />
-              <Route path="analysis" element={<Analysis />} />
+              <Route path="/reasons" element={<ReasonsChoice />} />
+              <Route path="/reflection" element={<Reflection />} />
+              <Route path="/analysis" element={<Analysis />} />
             </Route>
           </Route>
         </Route>
       </Routes>
 
       {/* トースト通知の表示場所：アプリ全体で1か所の為、App.tsxの「<Routes>の外」に記載。
-      　　　　　　　　　　　　　　ページを移動しても消えない位置に置く */}
+                                ページを移動しても消えない位置に置く */}
       <ToastContainer position="top-center" />
     </>
   );
