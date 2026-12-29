@@ -21,7 +21,7 @@ export default function App() {
         {/* Home：帯が端まで広がるので、自分でContainerを持つ */}
         <Route path="/" element={<Home />} />
 
-        {/* それ以外：ContainerLayoutで包み、同一の幅や余白にする */}
+        {/* それ以外：ContainerLayoutで包み、同じ幅と余白にする */}
         <Route element={<ContainerLayout />}>
           <Route path="/login" element={<Login />} />
           <Route path="/signup" element={<Signup />} />
@@ -30,7 +30,6 @@ export default function App() {
           {/* ログイン済みかどうかを見張る */}
           <Route element={<ProtectedRoute />}>
             {/* 下記のページにて、ヘッダーとタブバー付きの見た目にする */}
-
             <Route element={<AppLayout />}>
               {/* 各ページ */}
               <Route path="/action" element={<ActionChoice />} />
