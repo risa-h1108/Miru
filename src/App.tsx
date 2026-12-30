@@ -13,6 +13,7 @@ import ProtectedRoute from "./components/ProtectedRoute";
 import { ToastContainer } from "react-toastify";
 import AppLayout from "./layout/AppLayout";
 import ContainerLayout from "./layout/ContainerLayout";
+import NotFound from "./pages/NotFound";
 
 export default function App() {
   return (
@@ -26,6 +27,9 @@ export default function App() {
           <Route path="/login" element={<Login />} />
           <Route path="/signup" element={<Signup />} />
           <Route path="/contact" element={<Contact />} />
+
+          {/* *：既存のどのパスにも当てはまらないURLの受け皿 */}
+          <Route path="*" element={<NotFound />} />
 
           {/* ログイン済みかどうかを見張る */}
           <Route element={<ProtectedRoute />}>
