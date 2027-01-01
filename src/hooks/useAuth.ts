@@ -17,7 +17,7 @@ export function useAuth() {
     // getSession():「今この瞬間」の保存済みのセッションを現時点で1回取得する
     // .then(...):取得が完了したあとに、この中の処理を実行する
     // 受け取った { data } の中身は、{ session: ... } の形。
-    //　 └sessionがnullなら未ログイン。値があればログイン済み。
+    //  └sessionがnullなら未ログイン。値があればログイン済み。
     supabase.auth.getSession().then(({ data }) => {
       setSession(data.session); //上で受け取ったdataの中のsessionをsetSessionに入れる
       setIsLoading(false); //取得が完了したので、「確認中」の状態を解除する
@@ -37,7 +37,7 @@ export function useAuth() {
     });
 
     //3.画面が消えるとき、監視をやめる(クリーンアップ)
-    //　└useEffectの中で「return」した関数は、そのコンポーネントが画面から消えるときに実行される
+    //  └useEffectの中で「return」した関数は、そのコンポーネントが画面から消えるときに実行される
     // subscription：2. で開始した監視を管理するオブジェクト(onAuthStateChange() の戻り値に含まれる)
     // unsubscribe()：「subscription」に備わっている、監視を解除するための関数
     return () => data.subscription.unsubscribe();

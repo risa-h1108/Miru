@@ -15,8 +15,8 @@ export default function ProtectedRoute() {
   }
 
   //2.未ログインの場合：トップページ「/」へ移動する
-  //　replace：移動履歴を置き換え、「戻る」操作でこのページに戻ることを防ぐ
-  //　 ※ゲスト(匿名)ログインの場合でもsessionはあるため、この条件(!session)には当てはまらず、3へ進める
+  //  replace：移動履歴を置き換え、「戻る」操作でこのページに戻ることを防ぐ
+  //   ※ゲスト(匿名)ログインの場合でもsessionはあるため、この条件(!session)には当てはまらず、3へ進める
   if (!session) {
     return <Navigate to="/" replace />;
   }

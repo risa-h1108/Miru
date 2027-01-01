@@ -2,7 +2,7 @@
 
 import { createClient } from "@supabase/supabase-js";
 
-//Supabaseプロジェクトの住所(URL)　.envに書いた値をVite経由で読み込む
+//Supabaseプロジェクトの住所(URL)、[.env]に書いた値をVite経由で読み込む
 const supabaseUrl = import.meta.env.VITE_SUPABASE_URL;
 
 //Supabaseにアクセスするための鍵(Publishable(公開可能)キー＝anon(匿名)キー)

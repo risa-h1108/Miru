@@ -156,7 +156,7 @@ export default function Contact() {
           onChange={(e) => setForm({ ...form, category: e.target.value })}
         >
           {/* 未選択時の初期表示用。
-        　　disabled：この項目は選択できない(案内用) */}
+              disabled：この項目は選択できない(案内用) */}
           <option value="" disabled>
             選択してください
           </option>

@@ -222,7 +222,7 @@ export default function Login() {
         <p>アカウントをお持ちでない方は</p>
 
         {/* block：Linkは横並びの部品で、上下の余白(mt-/mb-)が効かないため、
-        　　　　　　横幅いっぱいの行(block)にしてmt-1を効かせる */}
+                  横幅いっぱいの行(block)にしてmt-1を効かせる */}
         <Link to="/signup" className="block mt-1 text-[#799EFF] font-semibold">
           新規登録
         </Link>

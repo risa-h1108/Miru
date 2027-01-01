@@ -18,7 +18,7 @@ type ButtonProps = {
 
 //色・文字の大きさ・太さを[種類(variant)ごと]に1か所でまとめる
 //Record<Variant, string> :「キーの種類(Variant["primary"or"secondary"or"guest"])と
-//　　値の種類(string[文字列])を決めた対応表(primary: string;のよう)の型
+//                          値の種類(string[文字列])を決めた対応表(primary: string;のよう)の型
 const variantClasses: Record<Variant, string> = {
   //青(メイン)：新規登録・ログイン・送信など
   primary: "bg-[#799EFF] text-white text-[15px] font-semibold",

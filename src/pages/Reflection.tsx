@@ -153,7 +153,7 @@ export default function Reflection() {
             const reasonMaster = Array.isArray(r.reason_masters)
               ? //もし配列だった場合、配列の先頭の要素[0]を取り出す
                 // ※decision_reasonsとreason_mastersは1対1で結合されているので、
-                // 　配列でも中身は1件のみ取り出される
+                //   配列でも中身は1件のみ取り出される
                 r.reason_masters[0]
               : //もし配列でなかった場合、オブジェクトそのものをそのまま使う
                 r.reason_masters;
@@ -194,7 +194,7 @@ export default function Reflection() {
   const selectedAction = record?.selectedAction ?? "";
   const selectedDecision = record?.selectedDecision ?? null;
 
-  //　?? []（空配列）：recordがnull(読み込み前や失敗時)のとき、空配列を使う。
+  // [??] []（空配列）：recordがnull(読み込み前や失敗時)のとき、空配列を使う。
   const selectedReasons: string[] = record?.selectedReasons ?? [];
 
   //記録した日時(created_atを日本語の日時表示にしたもの)を取得
