@@ -114,8 +114,8 @@ export async function getUnfinishedDecision(decisionId?: number) {
 // ※[decisionsテーブルのaction_id]はidの数字しか持っていないため、
 //   画面に表示する日本語ラベルを下記で取得する必要がある。
 
-// getActionLabel：idからラベル文字列を検索する(表示時に使う)
-// getActionId(in Reflection.tsx)：ラベル文字列からidを検索する(保存時に使う)
+// getActionId(ReasonsChoice.tsxで使用)：[ラベル文字列⇒id]を検索する(保存時に使う)
+// getActionLabel(Reflection.tsxで使用)：[id⇒ラベル文字列]を検索する(表示時に使う)
 export async function getActionLabel(actionId: number) {
   const { data, error } = await supabase
     .from("action_masters")
@@ -135,7 +135,7 @@ export async function getReasonLabels(decisionId: number) {
   const { data, error } = await supabase
     .from("decision_reasons")
     //"reason_masters(label)"：[decision_reasonsテーブルのreason_id]を辿って、
-    // 　繋がっている[reason_mastersテーブルのlabel]まで一気に取得できる。SQLのJOINに相当。
+    //   繋がっている[reason_mastersテーブルのlabel]まで一気に取得できる。SQLのJOINに相当。
     .select("reason_masters(label)")
     //[decision_reasonsテーブルに存在するdecision_id列]が
     // [getReasonLabels関数の引数であるdecisionIdの値(＝振り返り画面で表示したい記録1件のid)]と一致する行を全部取得する
@@ -181,15 +181,15 @@ export async function updateDecision(
 }
 
 //振り返り済み(=result列がnullではない)記録一覧を取得する
-//下記関数をReasonsChoice.tsxの気づきBOX(calculateRegretRatesに渡す用)で使用
+//下記関数をReasonsChoice.tsxとAnalysis.tsxの気づきBOXで使用(calculateRegretRatesに渡す用)
 export async function getFinishedDecisions() {
   const { data, error } = await supabase
     .from("decisions")
     //[decisionsテーブル自身の列]と[JOINで取ってくる列]を1回のselectでまとめて取得する
     // action_masters(label)：[decisions.action_id]が指す[action_masters.id]を辿って、
-    //   　紐づくlabel(行動名)まで一気に取得(SQLのJOINに相当)
+    //     紐づくlabel(行動名)まで一気に取得(SQLのJOINに相当)
     // decision_reasons(reason_masters(label))：[decisions.id]に紐づく[decision_reasons(=中間テーブル)]を経由して、
-    //   　さらにその先の[reason_masters.label(理由名)]まで一気に取得(2段階のJOIN)
+    //     さらにその先の[reason_masters.label(理由名)]まで一気に取得(2段階のJOIN)
     .select(
       "id, created_at, decision, result, memo, action_masters(label), decision_reasons(reason_masters(label))",
     )
@@ -204,7 +204,7 @@ export async function getFinishedDecisions() {
 }
 
 //getFinishedDecisionsが返すdataと同じ型を、手動で書き写さずに自動で借りてくる書き方で記載
-//　※getFinishedDecisions側の[.select()の中身]を変更しても、下記の型定義を手動で書き直す必要がなくなる
+//  ※getFinishedDecisions側の[.select()の中身]を変更しても、下記の型定義を手動で書き直す必要がなくなる
 
 // 1.typeof getFinishedDecisions：関数そのものの型(設計図)を取得
 // 2.ReturnType<...>：その関数(getFinishedDecisions)を呼んだ時の戻り値の型(Promise<{data, error}>)を取得
@@ -223,7 +223,7 @@ export function toSaveRecords(
   //1行(row)ずつ、SaveRecord型の1件に変換する
   return data.map((row) => {
     //action_mastersが[配列/オブジェクト]どちらの形で来ても対応できるように記載
-    //Array.isArray：[r.action_mastersが本当に配列かどうか]を実行時に実際のデータの形でチェック
+    //Array.isArray：[row.action_mastersが本当に配列かどうか]を実行時に実際のデータの形でチェック
     const actionMaster = Array.isArray(row.action_masters)
       ? //もし配列だった場合、配列の先頭の要素[0]を取り出す
         row.action_masters[0]
@@ -235,7 +235,7 @@ export function toSaveRecords(
       //row.decision_reasons配列を1件(dr)ずつ処理し、それぞれのlabelを取り出した新しい配列を作る
       .map((dr) => {
         //dr.reason_mastersが[配列/オブジェクト]どちらの形で来ても対応できるように記載
-        //　Array.isArray：[dr.reason_mastersが本当に配列かどうか]を実行時に実際のデータの形でチェック
+        //  Array.isArray：[dr.reason_mastersが本当に配列かどうか]を実行時に実際のデータの形でチェック
         const reasonMaster = Array.isArray(dr.reason_masters)
           ? //もし配列だった場合、配列の先頭の要素[0]を取り出す
             // ※[decision_reasons]と[reason_masters]は1対1で結合されているので、配列でも中身は1件のみ
@@ -246,7 +246,7 @@ export function toSaveRecords(
         //もしreasonMasterがundefinedだった場合、
         // エラーにならずundefinedを返すようにするため、?を使用
         // ※この時点でreturnされる[labelの型]は[(string | undefined)]になる
-        // 　(reasonMasterがundefinedの可能性がある為)
+        //   (reasonMasterがundefinedの可能性がある為)
         return reasonMaster?.label;
       })
 
@@ -263,7 +263,7 @@ export function toSaveRecords(
     //ここまでで取り出した値をSaveRecord型の形に組み立てる
     return {
       //actionMaster?.label：actionMasterが[undefinedだった]場合、エラーにならないよう?を使用
-      //　?? ""：actionMaster自体が[undefinedだった]場合(取得失敗時など)、空文字を代わりに使う
+      // [??] ""：actionMaster自体が[undefinedだった]場合(取得失敗時など)、空文字を代わりに使う
       selectedAction: actionMaster?.label ?? "",
 
       //decisionsテーブルのdecision列(true/false)をそのまま使用

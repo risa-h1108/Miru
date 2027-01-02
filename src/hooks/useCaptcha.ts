@@ -10,7 +10,8 @@ export function useCaptcha() {
   //Turnstileの部品を、あとから操作(リセット)するための「リモコン」
   const turnstileRef = useRef<TurnstileInstance>(null);
 
-  //トークンは使い捨てのため、成功でも失敗でも新しいトークンに取り替える(2行を1行にした)
+  //トークンは使い捨てのため、成功でも失敗でも新しいトークンに取り替える
+  // (使う側で2行書く代わりに、resetCaptcha()の1回の呼び出しにまとめた)
   const resetCaptcha = () => {
     setCaptchaToken(null); //stateに入っている古い合格証を空にする
     //リモコン(turnstileRef)で、ウィジェットに「新しい合格証を取り直して(reset)」と指示する

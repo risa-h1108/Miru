@@ -1,4 +1,4 @@
-//アプリ全体を動かすための土台・環境設定を記載
+//アプリの起点（Appを画面に描画し、全体で使う設定で包む）
 
 import { StrictMode } from "react";
 import { createRoot } from "react-dom/client";

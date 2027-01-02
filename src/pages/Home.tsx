@@ -122,7 +122,7 @@ export default function Home() {
           />
 
           {/* Turnstileのエラーまたは、ゲストのエラーをボタンの下に出す。
-   　　　　　　 ??：左が空(null)なら、右を使う(仮に両方出すタイミングがあれば、Turnstileの失敗を出す) */}
+              ??：左が空(null)なら、右を使う(仮に両方出すタイミングがあれば、Turnstileの失敗を出す) */}
           {(errorMessage ?? guestError) && (
             <p
               role="alert"

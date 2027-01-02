@@ -141,7 +141,7 @@ export default function Signup() {
           onChange={(e) => setForm({ ...form, password: e.target.value })}
         />
 
-        {/* パスワードの要件(ヒント文)：常に表示　*/}
+        {/* パスワードの要件(ヒント文)：常に表示 */}
         {/* ルールは Supabase の設定(英数字を含む8文字以上)と合わせる */}
         <p className="mt-2 text-[11px] text-[#9B8FB5]">英数字を含む8文字以上</p>
 
@@ -226,7 +226,7 @@ export default function Signup() {
         <p>すでにアカウントをお持ちの方は</p>
 
         {/* block：Linkは横並びの部品で、上下の余白(mt-/mb-)が効かないため、
-        　　　　　　横幅いっぱいの行(block)にしてmt-1を効かせる */}
+                   横幅いっぱいの行(block)にしてmt-1を効かせる */}
         <Link to="/login" className="block mt-1 text-[#799EFF] font-semibold">
           ログイン
         </Link>

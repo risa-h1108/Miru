@@ -5,7 +5,7 @@ import { supabase } from "../lib/supabase";
 import { toast } from "react-toastify";
 
 type HeaderProps = {
-  //　? ：「渡さなくてもよい」の意味
+  //[?]：「渡さなくてもよい」の意味
   showBackLink?: boolean; //戻るリンクを表示するか
   showLoginStatus?: boolean; //右上のログイン状態を表示するか
 };

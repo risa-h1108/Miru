@@ -54,7 +54,7 @@ export default function Analysis() {
   }));
 
   //実際に表示する配列:記録が1件以上ある場合、regretRates(後悔率)を表示させる。
-  // 　　　　　　　　　記録が0件の場合、ダミー(emptyRates)を使用する。
+  //                  記録が0件の場合、ダミー(emptyRates)を使用する。
   const displayRates = regretRates.length > 0 ? regretRates : emptyRates;
 
   //後悔率が最も高い理由名を取得(regretRatesはソート済みなので先頭(0)が後悔率最大)
@@ -121,7 +121,7 @@ export default function Analysis() {
                   <YAxis type="category" dataKey="reason" hide />
 
                   {/* 補足：backgroundプロパティは値が0のとき背景ごと描画されない挙動があったため、
-                  常に固定値(track)を持つBarと、実際の値(rate)を持つBarを重ねて描く方式に変更した　*/}
+                  常に固定値(track)を持つBarと、実際の値(rate)を持つBarを重ねて描く方式に変更した */}
 
                   {/* 背景トラック用:常にtrack=100なので、rateの値に関わらず必ず描画される */}
                   <Bar dataKey="track" fill="#e5e7eb" radius={10} />
@@ -138,7 +138,7 @@ export default function Analysis() {
 
             {/* 理由ごとのパーセンテージ％を各バーの右側に表示する */}
             {/* shrink-0：%が縮まないようにする、w-10:数字％の幅が数字によって異ならないように指定、
-             　　text-right：数字を右揃えにする　*/}
+                text-right：数字を右揃えにする */}
             <span className="w-12 pl-2 text-right shrink-0">{item.rate}%</span>
           </div>
         ))}

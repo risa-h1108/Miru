@@ -18,7 +18,7 @@ type ButtonProps = {
 
 //色・文字の大きさ・太さを[種類(variant)ごと]に1か所でまとめる
 //Record<Variant, string> :「キーの種類(Variant["primary"or"secondary"or"guest"])と
-//　　値の種類(string[文字列])を決めた対応表(primary: string;のよう)の型
+//                          値の種類(string[文字列])を決めた対応表(primary: string;のよう)の型
 const variantClasses: Record<Variant, string> = {
   //青(メイン)：新規登録・ログイン・送信など
   primary: "bg-[#799EFF] text-white text-[15px] font-semibold",
@@ -31,7 +31,7 @@ const variantClasses: Record<Variant, string> = {
   guest: "bg-[#FFE8D6] text-[#3D3058] text-sm font-medium",
 };
 
-//{ variant, children, onClick }：使う側(Home.tsxなど)から受け取ったpropsを取り出す書き方
+//{ variant, children, onClick, to, type }：使う側(Home.tsxなど)から受け取ったpropsを取り出す書き方
 export default function Button({
   variant,
   children,
